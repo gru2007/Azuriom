@@ -66,7 +66,7 @@ class InstallController extends Controller
         ],
         'hytale' => [
             'name' => 'Hytale (Early Access)',
-            'logo' => 'assets/img/games/hytale.png',
+            'logo' => 'assets/img/games/hytale.svg',
         ],
         'gmod' => [
             'name' => 'Garry\'s mod',
