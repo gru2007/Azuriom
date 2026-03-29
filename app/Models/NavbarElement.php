@@ -2,8 +2,10 @@
 
 namespace Azuriom\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
@@ -27,7 +29,7 @@ use Illuminate\Support\Str;
  */
 class NavbarElement extends Model
 {
-    public const CACHE_KEY = 'navbar';
+    public const CACHE_KEY = 'navbar_elements';
 
     /**
      * The navbar elements types.
@@ -128,10 +130,6 @@ class NavbarElement extends Model
 
     public function getNameAttribute($value): HtmlString
     {
-        if ($value instanceof HtmlString) {
-            return $value;
-        }
-
         $icon = $this->icon !== null ? '<i class="'.e($this->icon).'"></i> ' : '';
 
         return new HtmlString($icon.e($value));
