@@ -26,6 +26,12 @@ return [
         'content' => 'Comme vous voyez ce mail, cela veut dire que l\'envoie des mails sur :name fonctionne!',
     ],
 
+
+    'notification' => [
+        'subject' => 'Nouvelle notification sur :name',
+        'line' => 'Vous avez reçu une nouvelle notification : :content',
+    ],
+
     'delete' => [
         'subject' => 'Demande de suppression de compte',
         'line1' => 'Vous recevez cet email parce que nous avons reçu une demande de suppression de votre compte.',

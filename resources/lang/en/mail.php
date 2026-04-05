@@ -26,6 +26,12 @@ return [
         'content' => 'If you can see this email, it means that sending emails from :name is working!',
     ],
 
+
+    'notification' => [
+        'subject' => 'New notification on :name',
+        'line' => 'You received a new notification: :content',
+    ],
+
     'delete' => [
         'subject' => 'Account deletion request',
         'line1' => 'You are receiving this email because we received a deletion request for your account.',

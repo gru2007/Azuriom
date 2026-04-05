@@ -61,6 +61,11 @@ class AlertNotification implements Arrayable
         $user->notifications()->create($this->toArray());
     }
 
+    public function content(): string
+    {
+        return $this->content;
+    }
+
     public function toArray(): array
     {
         return [
