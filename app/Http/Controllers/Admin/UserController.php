@@ -8,6 +8,7 @@ use Azuriom\Models\ActionLog;
 use Azuriom\Models\Notification;
 use Azuriom\Models\Role;
 use Azuriom\Models\User;
+use Azuriom\Notifications\AdminUserNotification;
 use Azuriom\Notifications\AlertNotification;
 use Azuriom\Support\Discord\LinkedRoles;
 use Illuminate\Auth\Events\PasswordReset;
@@ -57,7 +58,7 @@ class UserController extends Controller
             ->from($request->user());
 
         foreach ($users as $localUser) {
-            $notification->send($localUser);
+            $localUser->notify(new AdminUserNotification($notification));
         }
 
         return redirect()->back()->with('success', trans('messages.status.success'));
